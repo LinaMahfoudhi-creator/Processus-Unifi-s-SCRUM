@@ -1,370 +1,430 @@
-# Pilotage du projet « Gestion de stages » avec SCRUM
+# Gestion de stages — Pilotage du projet avec SCRUM
 
-**Projet source :** [Processus-Unifi-s](https://github.com/NourMahmoud151515/Processus-Unifi-s)  
-**Produit :** plateforme web de gestion des offres, candidatures et du suivi des stages  
-**Équipe :** Lina Mahfoudhi, Yosr Bouslahi, Nour Mahmoud  
-**Planification proposée :** 3 Sprints de 2 semaines, à partir du 2 décembre 2026  
-**Version de travail :** proposition de planification — les mesures de performance réelles sont à alimenter dans Jira pendant les Sprints.
+**Projet :** Plateforme web de gestion des offres de stage, des candidatures et du suivi de stage
+**Projet de référence (Processus Unifié) :** https://github.com/NourMahmoud151515/Processus-Unifi-s
+**Projet JIRA :** https://insat-team-ikmtpkic.atlassian.net/jira/software/projects/SCRUM/boards/1
+**Période :** 2 décembre 2026 → 8 décembre 2026 (2 Sprints)
 
-> Ce document distingue les fonctionnalités déjà présentes dans le dépôt des fonctionnalités planifiées. Les estimations et rapports prévisionnels sont des bases de travail à valider par l’équipe, et non des résultats de Sprints déjà exécutés.
+> Ce document reprend le projet réalisé avec le Processus Unifié (UC1 à UC6, architecture FastAPI en couches, UC3 déjà implémenté et testé) et le pilote avec SCRUM. Chaque élément cité ici existe dans le projet JIRA (clés `SCRUM-n`).
 
-## 1. Organisation de l’équipe SCRUM
+---
 
-| Membre | Rôle SCRUM | Responsabilités dans ce projet |
+## 1. Organisation de l'équipe SCRUM
+
+### 1.1 Membres et rôles
+
+| Membre | Rôle SCRUM | Responsabilités dans le projet |
 |---|---|---|
-| Lina Mahfoudhi | Product Owner | Porter la vision du portail, représenter étudiants/RH/encadrants, ordonner le Product Backlog, préciser les critères d’acceptation et valider les Incréments. |
-| Yosr Bouslahi | Scrum Master | Faciliter les événements SCRUM, aider l’équipe à éliminer les obstacles, rendre visibles les règles de travail et encourager l’amélioration continue. |
-| Nour Mahmoud | Developer | Concevoir, développer, tester et intégrer les fonctionnalités ; maintenir les API FastAPI, les tests et la documentation technique. |
+| **Lina Mahfoudhi** | **Product Owner** | Porte la vision du portail, représente étudiants, RH et encadrants, ordonne le Product Backlog, précise les critères d'acceptation, accepte ou refuse les User Stories à la Sprint Review. |
+| **Yosr Bouslahi** | **Scrum Master** | Facilite les événements SCRUM, lève les obstacles, veille au respect de la Definition of Done et à la tenue du tableau JIRA. |
+| **Nour Mahmoud** | **Developer** | Conçoit, développe, teste et intègre les fonctionnalités ; maintient l'API FastAPI, les tests et la documentation technique. |
 
-Le Developer est une personne dans cette proposition ; il assume collectivement les activités de développement, test et intégration. Le Product Owner et le Scrum Master ne se substituent pas aux responsabilités de réalisation de l’équipe.
+> **Assignation dans JIRA (provisoire) :** Nour n'est pas encore membre du projet JIRA ; les tickets de développement sont donc temporairement assignés à Lina et Yosr. Ils seront réassignés à Nour dès qu'il rejoint le projet.
 
-## 2. Vision, préparation et pilotage
+### 1.2 Principes
+- Équipe auto-organisée : les Developers choisissent comment réaliser les User Stories d'un Sprint.
+- Un seul Product Backlog, ordonné par le Product Owner.
+- Transparence : tout le travail est visible sur le tableau JIRA.
 
-### Product Goal
+---
 
-Permettre aux étudiants, aux RH et aux encadrants de gérer sur une plateforme unique et traçable le cycle d’un stage, depuis la publication de l’offre et la candidature jusqu’au suivi des livrables et à la délivrance de l’attestation.
+## 2. Pilotage et préparation du projet
 
-### Besoins et valeur
+### 2.1 Product Goal
 
-- **RH :** publier des offres, consulter les candidatures, prendre une décision cohérente et notifier le candidat.
-- **Étudiant :** consulter les offres, postuler avec les pièces requises, suivre sa candidature et déposer les livrables du stage.
-- **Encadrant :** suivre les livrables, évaluer le stage et délivrer une attestation.
-- **Organisation :** réduire les échanges dispersés par courriel et tableurs, et garder une trace des états et décisions.
+> **Offrir une plateforme unique qui accompagne un stage de la publication de l'offre jusqu'à l'attestation, avec notification automatique des changements d'état.**
 
-### Product Backlog ordonné
+**Problème :** aujourd'hui, offres, candidatures et suivi passent par e-mails et tableurs, sans traçabilité.
+**Utilisateurs :** étudiants, RH, encadrants.
+**Critère de réussite :** un stage peut être suivi de bout en bout (offre → candidature → décision → journal/rapport → évaluation → attestation) sans e-mail manuel.
 
-L’ordre ci-dessous privilégie d’abord la mise à disposition du parcours offre-candidature, puis le suivi étudiant, les livrables et la clôture du stage. Les points sont des estimations relatives en échelle Fibonacci ; l’équipe les ré-estime au Refinement.
+### 2.2 Besoins et fonctionnalités principales
 
-| Ordre | Epic | User Story (US) | Priorité | Points | État au départ |
-|---:|---|---|---|---:|---|
-| 1 | EP1 — Accès et sécurité | US-SEC — Authentification et contrôle des rôles | Haute | 5 | À faire |
-| 2 | EP2 — Offres de stage | US-01 — Publier une offre (UC1) | Haute | 5 | À faire |
-| 3 | EP3 — Candidatures | US-02 — Déposer une candidature (UC2) | Haute | 8 | À faire |
-| — | EP3 — Candidatures | US-03 — Décider et notifier (UC3) | Haute | 8 | **Réalisée dans le dépôt** |
-| 4 | EP4 — Suivi étudiant | US-04 — Consulter l’état de candidature (UC4) | Haute | 3 | À faire |
-| 5 | EP5 — Suivi du stage | US-05 — Déposer journal et rapport (UC5) | Moyenne | 8 | À faire |
-| 6 | EP6 — Évaluation | US-06 — Évaluer le stage et délivrer l’attestation (UC6) | Moyenne | 8 | À faire |
-| 7 | EP1/EP5 — Qualité | US-NFR — Validation des fichiers et vérification de performance | Moyenne | 5 | À faire |
-
-**Tâches Jira associées (exemples à décomposer sous les Stories) :**
-
-- US-SEC : définir les rôles et permissions ; ajouter les contrôles d’accès aux routes ; tester accès autorisé et refusé.
-- US-01 : définir les champs d’une offre ; créer l’API de publication ; vérifier la visibilité aux étudiants.
-- US-02 : définir les règles de pièces jointes ; implémenter l’envoi CV/lettre ; empêcher une seconde candidature à la même offre.
-- US-04 : exposer le statut à l’étudiant ; protéger les informations d’autres candidatures ; tester les états visibles.
-- US-05 : valider type et taille du fichier ; enregistrer journal/rapport ; confirmer le dépôt à l’étudiant.
-- US-06 : enregistrer l’évaluation ; valider le rapport ; générer et rendre disponible l’attestation.
-- US-NFR : vérifier la limite PDF de 5 Mo ; exécuter un test de charge représentatif ; documenter les résultats et limites.
-
-**Exemples de Bugs Jira à créer si le défaut est observé :**
-
-- BUG-01 — Une candidature déjà décidée peut être modifiée une seconde fois.
-- BUG-02 — Un échec du service e-mail annule la décision RH.
-- BUG-03 — Un fichier dépassant 5 Mo ou d’un format non autorisé est accepté.
-
-Ces Bugs sont des tickets de suivi conditionnels, pas l’affirmation que ces défauts existent actuellement. Les règles du UC3 sont déjà couvertes par les tests existants.
-
-### Architecture et conception générale
-
-Le dépôt décrit une application web Python/FastAPI avec séparation des responsabilités :
-
-```text
-Navigateur (Étudiant / RH / Encadrant)
-                 |
-            API FastAPI
-          app/routes.py
-                 |
-          Services métier
-          app/services.py
-          /             \
- Repository         Notification e-mail
-app/repository.py   app/notification.py
-   (en mémoire)       (service externe)
-```
-
-- Les routes exposent l’API et traduisent les erreurs métier en réponses HTTP.
-- Les services portent les règles métier ; les dépôts abstraient le stockage.
-- Le dépôt de candidatures est actuellement en mémoire. Un stockage persistant constitue une évolution à décider si le périmètre l’exige.
-- La notification est séparée du traitement métier ; UC3 conserve la décision même en cas d’échec de notification et prévoit trois essais.
-- Les diagrammes PlantUML existants couvrent les cas d’utilisation, le modèle en Y, ainsi que les classes et séquences UC3.
-- GitHub Actions exécute les tests pytest lors des push et pull requests.
-
-**Conception générale des parcours :**
-
-1. La RH crée une offre et la rend visible.
-2. L’étudiant choisit une offre et dépose une candidature avec CV et lettre.
-3. La RH consulte puis accepte ou refuse ; le système enregistre une décision définitive et notifie l’étudiant.
-4. L’étudiant consulte l’état de candidature et, une fois le stage engagé, dépose journal et rapport.
-5. L’encadrant valide le rapport, évalue le stage et délivre l’attestation.
-
-### Exigences principales
-
-| Catégorie | Exigence issue du projet |
-|---|---|
-| Fonctionnelle | EF1–EF6 : publier une offre, postuler, décider, suivre une candidature, déposer journal/rapport, évaluer et délivrer l’attestation. |
-| Sécurité | Authentifier les utilisateurs et appliquer les droits par rôle ; seule la RH décide d’une candidature. |
-| Intégration | Envoyer les notifications par e-mail de manière asynchrone avec jusqu’à trois essais. |
-| Fiabilité | Seule une candidature EN_COURS peut être décidée ; la décision est définitive et n’est pas annulée par un échec e-mail. |
-| Performance | Hypothèse du TP : consultation en moins de 2 secondes pour 500 utilisateurs simultanés. À valider par un test de charge. |
-| Plateforme | Application web Python/FastAPI utilisable depuis un navigateur sur ordinateur et mobile. |
-| Maintenabilité | Architecture route/service/dépôt et tests automatisés dans GitHub Actions. |
-| Fichiers | CV et livrables PDF, taille maximale proposée de 5 Mo selon l’hypothèse des exigences. |
-
-Les valeurs de performance et de taille de fichier sont des hypothèses indiquées dans le document d’exigences du projet ; le Product Owner doit les confirmer.
-
-## 3. Planification des Sprints
-
-### Calendrier et objectifs
-
-| Sprint | Dates proposées | Sprint Goal | Contenu sélectionné |
+| UC | Fonctionnalité | Acteur | Epic JIRA |
 |---|---|---|---|
-| Sprint 1 | 2–15 décembre 2026 | Un utilisateur autorisé peut publier une offre et un étudiant peut déposer une candidature complète. | US-SEC, US-01, US-02 |
-| Sprint 2 | 16–29 décembre 2026 | L’étudiant peut suivre sa candidature et déposer les livrables du stage de façon contrôlée. | US-04, US-05, tâches de validation de fichiers |
-| Sprint 3 | 30 décembre 2026–12 janvier 2027 | L’encadrant peut clôturer le parcours par une évaluation et une attestation, avec les exigences transverses vérifiées. | US-06, US-NFR, intégration et recette |
-
-UC3 est enregistré comme fonctionnalité déjà réalisée avant ces Sprints. Il ne doit pas être ajouté artificiellement aux points de travail restant ; il peut servir d’exemple d’Incrément et de démonstration de la DoD.
-
-### Sprint Backlogs proposés
-
-| Sprint | Story / tâche | Points | Critère de sélection |
-|---|---|---:|---|
-| 1 | US-SEC — Authentification et rôles | 5 | Prérequis de sécurité pour les parcours. |
-| 1 | US-01 — Publier une offre | 5 | Parcours RH prioritaire. |
-| 1 | US-02 — Postuler à une offre | 8 | Complète le premier parcours de valeur. |
-|  | **Total Sprint 1** | **18** | Prévision initiale, à adapter à la capacité réelle. |
-| 2 | US-04 — Consulter l’état | 3 | Retour direct à l’étudiant après décision. |
-| 2 | US-05 — Déposer journal et rapport | 8 | Permet le suivi du stage en cours. |
-| 2 | Tâches de validation PDF/taille et tests d’accès | 3 | Contrôles nécessaires aux pièces déposées. |
-|  | **Total Sprint 2** | **14** | Prévision initiale. |
-| 3 | US-06 — Évaluer et délivrer l’attestation | 8 | Termine le parcours métier. |
-| 3 | US-NFR — Performance et vérification transverse | 5 | Valide l’hypothèse de performance et les limites des fichiers. |
-| 3 | Tâches d’intégration, recette et documentation | 3 | Prépare la démonstration et la livraison. |
-|  | **Total Sprint 3** | **16** | Prévision initiale. |
-
-Les totaux ne constituent pas une vélocité connue : l’équipe n’a pas encore exécuté ces Sprints selon SCRUM. La capacité du Developer unique et les congés/jours fériés doivent être pris en compte lors du Sprint Planning.
-
-### Stories et critères d’acceptation
-
-#### US-SEC — Accès par rôle (5 points)
-
-**En tant qu’utilisateur (étudiant, RH ou encadrant), je souhaite accéder uniquement aux actions autorisées pour mon rôle afin de protéger les données du stage.**
-
-- AC1 : une action réservée à la RH est refusée à un étudiant et à un encadrant.
-- AC2 : un utilisateur non authentifié ne peut pas accéder aux opérations protégées.
-- AC3 : les tests automatisés couvrent au moins un accès autorisé et un accès refusé pour chaque rôle concerné.
-
-#### US-01 — Publier une offre (5 points)
-
-**En tant que membre RH, je souhaite publier une offre de stage afin que les étudiants puissent la consulter.**
-
-- AC1 : la RH peut créer une offre avec les champs obligatoires convenus (intitulé, description, période et critères).
-- AC2 : une requête invalide est rejetée avec une erreur explicite et ne crée pas d’offre partielle.
-- AC3 : une offre publiée apparaît dans la liste accessible aux étudiants.
-- AC4 : un étudiant ne peut pas créer ou modifier une offre RH.
-
-#### US-02 — Postuler à une offre (8 points)
-
-**En tant qu’étudiant, je souhaite postuler à une offre en joignant mon CV et ma lettre afin de candidater sans échanges manuels.**
-
-- AC1 : l’étudiant peut soumettre une candidature pour une offre disponible avec CV et lettre.
-- AC2 : le système empêche une deuxième candidature du même étudiant pour la même offre.
-- AC3 : les pièces acceptées sont des PDF de 5 Mo maximum ; les autres formats ou tailles sont refusés avec un message utile.
-- AC4 : après succès, la candidature est créée au statut DEPOSEE et reçoit un identifiant consultable.
-
-#### US-03 — Décider et notifier (8 points, terminée dans le dépôt)
-
-**En tant que membre RH, je souhaite accepter ou refuser une candidature en cours afin d’informer l’étudiant d’une décision traçable.**
-
-- AC1 : seule une candidature EN_COURS peut être acceptée ou refusée.
-- AC2 : une décision déjà prise ne peut pas être remplacée ; l’API renvoie 409 en cas de transition invalide.
-- AC3 : une candidature inconnue renvoie 404.
-- AC4 : le système déclenche une notification avec trois essais ; l’échec e-mail ne révoque pas la décision.
-- AC5 : les tests couvrent l’acceptation, le refus, l’introuvable, la transition invalide et les échecs/réessais de notification.
-
-Le dépôt décrit ces règles, les routes `POST /candidatures/{id}/consulter`, `/accepter`, `/refuser` et sept tests UC3. Le statut Jira « Done » doit être réservé au code et aux tests effectivement vérifiés.
-
-#### US-04 — Consulter l’état (3 points)
-
-**En tant qu’étudiant, je souhaite consulter le statut de ma candidature afin de savoir si elle est en cours, acceptée ou refusée.**
-
-- AC1 : l’étudiant peut consulter ses candidatures et leur statut courant.
-- AC2 : l’étudiant ne peut pas consulter les candidatures d’un autre étudiant.
-- AC3 : les états affichés correspondent aux états métier DEPOSEE, EN_COURS, ACCEPTEE et REFUSEE.
-
-#### US-05 — Déposer journal et rapport (8 points)
-
-**En tant qu’étudiant, je souhaite déposer mon journal et mon rapport de stage afin que mon encadrant puisse suivre mon avancement.**
-
-- AC1 : l’étudiant peut téléverser le type de livrable autorisé pour son stage.
-- AC2 : les fichiers non PDF ou de plus de 5 Mo sont rejetés, avec indication de la règle.
-- AC3 : le dépôt est associé au bon stage et sa confirmation est visible par l’étudiant.
-- AC4 : un autre étudiant ne peut ni remplacer ni consulter ce livrable.
-
-#### US-06 — Évaluer et délivrer l’attestation (8 points)
-
-**En tant qu’encadrant, je souhaite valider le rapport et évaluer le stage afin de clôturer le parcours et délivrer une attestation.**
-
-- AC1 : seul l’encadrant autorisé peut enregistrer l’évaluation.
-- AC2 : l’attestation n’est disponible qu’après validation des préconditions convenues, dont le rapport.
-- AC3 : l’étudiant peut consulter ou télécharger l’attestation délivrée.
-- AC4 : l’action et son résultat sont associés au stage concerné.
-
-#### US-NFR — Vérification transverse (5 points)
-
-**En tant que responsable du produit, je souhaite vérifier la sécurité, la performance et les limites de dépôt afin de livrer un service fiable.**
-
-- AC1 : un test de charge documente le comportement vis-à-vis de l’hypothèse de 500 utilisateurs simultanés et d’une réponse en moins de 2 secondes.
-- AC2 : un test démontre le rejet des fichiers dépassant 5 Mo et des formats interdits.
-- AC3 : les tests automatisés passent dans GitHub Actions ; les écarts aux hypothèses sont consignés comme Bugs ou décisions du Product Owner.
-
-### Maquettes fonctionnelles (wireframes)
-
-Ces schémas sont des prototypes textuels de basse fidélité à valider avant réalisation.
-
-**Écran étudiant — Offres**
-
-```text
-+----------------------------------------------------+
-| Gestion de stages                 [Mon espace]     |
-| Rechercher [____________]   Domaine [Tous v]       |
-+----------------------------------------------------+
-| Développeur Python     Tunis       [Voir] [Postuler]|
-| Stage Data             Sousse      [Voir] [Postuler]|
-+----------------------------------------------------+
-```
-
-**Écran de candidature — dépôt**
-
-```text
-+----------------------------------------------------+
-| Candidater à : Développeur Python                  |
-| CV (PDF, max 5 Mo)       [Choisir un fichier]      |
-| Lettre (PDF, max 5 Mo)   [Choisir un fichier]      |
-| [Envoyer ma candidature]                           |
-| Statut après envoi : DEPOSEE                       |
-+----------------------------------------------------+
-```
-
-**Écran RH — décision**
-
-```text
-+----------------------------------------------------+
-| Candidature #104 — Statut : EN_COURS               |
-| Étudiant : ...   Offre : Développeur Python        |
-| CV [Ouvrir]       Lettre [Ouvrir]                  |
-| [Accepter] [Refuser]                               |
-| Confirmation : décision enregistrée / notification |
-+----------------------------------------------------+
-```
-
-**Écran encadrant — suivi**
-
-```text
-+----------------------------------------------------+
-| Stage de l'étudiant — Livrables                    |
-| Journal : reçu       Rapport : reçu [Consulter]    |
-| Évaluation [________________________]              |
-| [Valider le rapport] [Délivrer l'attestation]      |
-+----------------------------------------------------+
-```
-
-## 4. Definition of Done et événements SCRUM
-
-### Definition of Done (DoD)
-
-Une Story est terminée lorsque :
-
-1. les critères d’acceptation sont vérifiés avec des tests pertinents ;
-2. le code respecte l’architecture et les règles métier du projet ;
-3. la revue de code/pull request est approuvée et intégrée à la branche principale ;
-4. les tests automatisés passent localement et dans GitHub Actions ;
-5. les contrôles de sécurité et de validation de données applicables sont réalisés ;
-6. l’API ou l’interface et la documentation associée sont mises à jour ;
-7. aucune régression connue ne bloque le parcours accepté ;
-8. le Product Owner accepte la Story et le ticket Jira contient les liens utiles (PR, tests, documentation).
-
-Un ticket n’est pas Done parce que le code a été commencé ou parce que son statut a été déplacé dans Jira.
-
-### Événements et cadence
-
-| Événement | Quand / durée proposée | Déroulement adapté au projet |
-|---|---|---|
-| Sprint Planning | Début de chaque Sprint, jusqu’à 2 h | Revoir l’objectif du produit, choisir des Stories prioritaires selon capacité, définir un Sprint Goal et un plan réalisable. |
-| Daily Scrum | Chaque jour ouvré, 15 min | Developer inspecte la progression vers le Sprint Goal, planifie le travail du jour et rend visibles les blocages ; le Scrum Master aide à les lever. |
-| Backlog Refinement | Une fois par semaine, 30–60 min | Clarifier UC, critères, dépendances, tâches et points avant le prochain Planning. |
-| Sprint Review | Fin de Sprint, jusqu’à 1 h | Démontrer l’Incrément fonctionnel au Product Owner et recueillir le retour des utilisateurs représentés. |
-| Sprint Retrospective | Après la Review, jusqu’à 45 min | Examiner qualité, collaboration et processus ; choisir une action d’amélioration concrète pour le prochain Sprint. |
-
-## 5. Suivi et évaluation de l’avancement
-
-### Suivi quotidien et tableau Scrum
-
-Chaque Story et tâche est suivie dans le tableau Jira avec les colonnes **To Do**, **In Progress**, **Done**. La Definition of Done s’applique avant le passage à Done. Les blocages sont indiqués sur le ticket et discutés au Daily Scrum. Les Bugs sont priorisés selon impact utilisateur et risque métier.
-
-La traçabilité reprend la convention existante : **UC → issue → branche → classes → tests → pull request**. Pour le travail ajouté, utiliser par exemple des clés Jira dans les branches/commits si cette convention est retenue par l’équipe.
-
-### Burndown Chart — données prévisionnelles, pas un rapport observé
-
-Les points restants sont mis à jour à partir des tickets réellement Done dans le Sprint. Exemple de ligne idéale pour les charges planifiées ; le rapport Jira réel devra remplacer ces valeurs après démarrage.
-
-| Sprint | Charge initiale | J0 | J1 | J2 | J3 | J4 | J5 | J6 | J7 | J8 | J9 | J10 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Sprint 1 (idéal) | 18 | 18 | 16 | 14 | 12 | 11 | 9 | 7 | 5 | 4 | 2 | 0 |
-| Sprint 2 (idéal) | 14 | 14 | 13 | 11 | 10 | 8 | 7 | 5 | 4 | 2 | 1 | 0 |
-| Sprint 3 (idéal) | 16 | 16 | 14 | 13 | 11 | 10 | 8 | 6 | 5 | 3 | 2 | 0 |
-
-La ligne idéale est une répartition indicative des points ; elle ne prétend pas représenter la courbe réelle. Dans Jira, utiliser le Burndown Chart du Sprint pour comparer le travail restant réellement à cette trajectoire.
-
-### Sprint Reports et comparaison prévu/réalisé
-
-Au Sprint Review, consigner les Stories sélectionnées au Planning, celles terminées selon DoD, les Stories reportées, les Bugs ouverts et la raison des écarts. Modèle à remplir après chaque Sprint :
-
-| Sprint | Prévu (points) | Terminé (points) | Reporté (points) | Écart / explication |
-|---|---:|---:|---:|---|
-| Sprint 1 | 18 | À mesurer dans Jira | À mesurer dans Jira | À compléter après Sprint Review |
-| Sprint 2 | 14 | À mesurer dans Jira | À mesurer dans Jira | À compléter après Sprint Review |
-| Sprint 3 | 16 | À mesurer dans Jira | À mesurer dans Jira | À compléter après Sprint Review |
-
-La vélocité correspond aux points réellement terminés par Sprint, pas aux points initialement sélectionnés. Les valeurs 18, 14 et 16 sont des prévisions de charge et non une vélocité historique. Après les premiers Sprints, comparer la capacité observée au plan et ajuster les engagements, sans utiliser la vélocité comme mesure individuelle.
-
-### Rapports Jira à exploiter
-
-- **Burndown Chart :** travail restant du Sprint jour par jour.
-- **Sprint Report :** tickets terminés/non terminés et changements de périmètre.
-- **Velocity Chart :** points planifiés et réalisés par Sprint une fois plusieurs Sprints terminés.
-- **Roadmap :** Epics et échéances des trois Sprints, avec UC3 marqué comme déjà terminé.
-
-## 6. Mise en pratique Jira
-
-### Configuration proposée
-
-| Réglage | Valeur proposée |
+| UC1 | Publier une offre | RH | EP1 (SCRUM-5) |
+| UC2 | Postuler à une offre | Étudiant | EP2 (SCRUM-6) |
+| UC3 | Accepter/refuser une candidature et notifier | RH | EP3 (SCRUM-7) |
+| UC4 | Consulter l'état de sa candidature | Étudiant | EP2 (SCRUM-6) |
+| UC5 | Déposer journal et rapport | Étudiant | EP4 (SCRUM-8) |
+| UC6 | Évaluer le stage et délivrer l'attestation | Encadrant | EP5 (SCRUM-9) |
+| — | Exigences techniques (sécurité, persistance, mobile) | Équipe | EP6 (SCRUM-10) |
+
+### 2.3 Exigences fonctionnelles et non fonctionnelles
+
+| Fonctionnelles | Non fonctionnelles |
 |---|---|
-| Type de projet | Scrum |
-| Nom | Gestion de stages |
-| Clé de projet | `STAGE` (si disponible ; Jira peut imposer une autre clé unique) |
-| Équipe | Lina Mahfoudhi (PO), Yosr Bouslahi (SM), Nour Mahmoud (Developer) |
-| Estimation | Story Points |
-| Colonnes | To Do, In Progress, Done |
-| Types de tickets | Epic, Story, Task, Bug |
-| Versions / Roadmap | Sprint 1, Sprint 2, Sprint 3 ; dates du calendrier ci-dessus |
+| **EF1** Publier une offre (UC1) | **ET1** Sécurité : authentification et droits par rôle |
+| **EF2** Postuler avec CV et lettre (UC2) | **ET2** Intégration e-mail externe, asynchrone, 3 réessais |
+| **EF3** Accepter/refuser une candidature (UC3) | **ET3** Fiabilité : changement d'état uniquement depuis EN_COURS ; un échec d'e-mail n'annule jamais la décision |
+| **EF4** Consulter l'état de sa candidature (UC4) | **ET4** Performance : < 2 s pour 500 utilisateurs simultanés |
+| **EF5** Déposer journal et rapport (UC5) | **ET5** Application web Python (FastAPI), ordinateur et mobile |
+| **EF6** Valider le rapport, délivrer l'attestation (UC6) | **ET6** Architecture en couches, tests automatisés, CI |
+| | **ET7** Fichiers PDF, 5 Mo maximum |
 
-### Structure des tickets
+*(Les valeurs chiffrées sont des hypothèses de travail.)*
 
-- Créer les Epics EP1 à EP6 pour accès/sécurité, offres, candidatures, suivi étudiant, suivi du stage et évaluation.
-- Créer une Story par US et renseigner rôle, bénéfice, critères d’acceptation, points, priorité et Epic parent.
-- Décomposer les Stories en Tasks techniques ; ouvrir les Bugs seulement lors de la découverte d’un défaut concret.
-- Assigner les tickets au responsable approprié ; ne pas assigner automatiquement chaque ticket au Developer si la responsabilité n’est pas décidée.
-- Créer les trois Sprints avec le nom, l’objectif et les dates du tableau. Placer les Stories sélectionnées dans leur Sprint Backlog.
-- Représenter UC3 comme Done uniquement en s’appuyant sur le code et les tests existants ; ne pas l’inclure dans un Sprint actif comme travail restant.
-- Tenir le tableau à jour tout au long du Sprint et capturer les rapports après chaque Sprint Review.
+### 2.4 Product Backlog priorisé
 
-**État de configuration :** aucun projet Jira n’a été créé ni configuré pendant la préparation de ce document, l’espace Atlassian n’étant pas accessible depuis cette session. Cette section décrit la configuration prévue, pas une preuve de réalisation ; celle-ci doit être apportée par l’URL/clé du projet, les tickets et les rapports visibles dans l’espace Atlassian.
+Priorité = valeur métier × risque. UC3 est traité en premier car c'est le cas à risque (machine à états + service e-mail externe).
 
-## Sources du projet
+| Rang | Clé | User Story | Epic | SP | Priorité | Sprint |
+|---|---|---|---|---|---|---|
+| 1 | SCRUM-14 | US4 Consulter une candidature | EP3 | 2 | Highest | 1 |
+| 2 | SCRUM-15 | US5 Accepter une candidature | EP3 | 3 | Highest | 1 |
+| 3 | SCRUM-16 | US6 Refuser une candidature | EP3 | 2 | Highest | 1 |
+| 4 | SCRUM-17 | US7 Notification e-mail avec réessais | EP3 | 5 | Highest | 1 |
+| 5 | SCRUM-11 | US1 Publier une offre | EP1 | 5 | High | 1 |
+| 6 | SCRUM-13 | US3 Postuler à une offre | EP2 | 5 | High | 1 |
+| 7 | SCRUM-12 | US2 Consulter la liste des offres | EP1 | 3 | Medium | 1 |
+| 8 | SCRUM-22 | US12 Authentification et droits par rôle | EP6 | 8 | High | 2 |
+| 9 | SCRUM-18 | US8 Consulter l'état de ma candidature | EP2 | 3 | Medium | 2 |
+| 10 | SCRUM-19 | US9 Déposer journal et rapport | EP4 | 5 | Medium | 2 |
+| 11 | SCRUM-20 | US10 Valider le rapport et évaluer | EP5 | 5 | Medium | 2 |
+| 12 | SCRUM-21 | US11 Délivrer l'attestation | EP5 | 3 | Low | 2 |
+| 13 | SCRUM-23 | US13 Persistance en base de données | EP6 | 8 | Medium | Backlog |
+| 14 | SCRUM-24 | US14 Interface adaptée au mobile | EP6 | 3 | Low | Backlog |
 
-- `README.md` : vision, acteurs, UC1–UC6, architecture, description UC3, tests et CI.
-- `docs/exigences.md` : exigences EF1–EF6, exigences techniques et hypothèses (500 utilisateurs, 2 secondes, fichiers PDF de 5 Mo).
-- `docs/uc3/fiche-uc3.md` : scénario nominal et alternatif, règles UC3 et traçabilité vers les tests.
-- `docs/diagrams/use-cases.puml` et les diagrammes UC3 : acteurs, cas d’utilisation, classes et interactions.
-- Issues GitHub #1 à #6 : tickets de cas d’utilisation ; issue #3 est fermée, les autres apparaissent ouvertes au moment de la préparation.
+**Total :** 60 SP — 25 en Sprint 1, 24 en Sprint 2, 11 restent au Backlog (US13, US14 ; hors périmètre de la semaine).
+
+### 2.5 Architecture du système
+
+Architecture en trois couches, déjà en place dans `app/` :
+
+```mermaid
+flowchart LR
+    C[Client web / mobile] --> R[Route<br/>app/routes.py]
+    R --> S[Service métier<br/>app/services.py]
+    S --> D[(Dépôt de données<br/>app/repository.py)]
+    S --> N[Notification e-mail<br/>app/notification.py]
+    N --> M[Serveur SMTP externe]
+```
+
+| Couche | Rôle | Fichier |
+|---|---|---|
+| Route | Expose l'API REST, renvoie 200 / 404 / 409 | `app/routes.py` |
+| Service métier | Règles métier, machine à états de la candidature | `app/services.py` |
+| Dépôt | Stockage (en mémoire aujourd'hui, base de données ensuite — US13) | `app/repository.py` |
+| Notification | Envoi d'e-mail avec 3 réessais | `app/notification.py` |
+
+**Technologies :** Python, FastAPI, pytest, GitHub Actions (CI), PlantUML.
+
+### 2.6 Conception générale
+
+**Machine à états d'une candidature :**
+
+```mermaid
+stateDiagram-v2
+    [*] --> DEPOSEE: Étudiant postule (UC2)
+    DEPOSEE --> EN_COURS: RH consulte (UC3)
+    EN_COURS --> ACCEPTEE: RH accepte
+    EN_COURS --> REFUSEE: RH refuse
+    ACCEPTEE --> [*]
+    REFUSEE --> [*]
+```
+
+**Cas d'utilisation :** voir `diagrams/use-cases.puml` du projet PU (acteurs : Étudiant, RH, Encadrant, Service e-mail).
+**Classes et séquence du UC3 :** `uc3-classes.puml` et `uc3-sequence.puml` du projet PU.
+
+---
+
+## 3. Planification et organisation des Sprints
+
+### 3.1 Découpage
+
+- **Nombre de Sprints : 2**, sur une semaine.
+- **Sprint 1 :** mercredi 2 décembre → vendredi 4 décembre 2026 (3 jours).
+- **Sprint 2 :** samedi 5 décembre → mardi 8 décembre 2026 (4 jours).
+- Capacité : environ 25 Story Points par Sprint.
+
+### 3.2 Sprint Goals
+
+| Sprint | Sprint Goal |
+|---|---|
+| **Sprint 1** — Cœur du processus de recrutement | Permettre à la RH de publier une offre, à l'étudiant de postuler, et à la RH de décider d'une candidature avec notification e-mail fiable (UC1, UC2, UC3). |
+| **Sprint 2** — Suivi du stage et attestation | Permettre à l'étudiant de suivre sa candidature et son stage, à l'encadrant d'évaluer et délivrer l'attestation, avec accès sécurisé par rôle (UC4, UC5, UC6, ET1). |
+
+### 3.3 Hiérarchie Epics → User Stories → Tâches
+
+```
+EP1 Gestion des offres (SCRUM-5)
+ ├─ US1 Publier une offre (SCRUM-11)
+ │   ├─ T1.1 Route et service de publication (SCRUM-25)
+ │   └─ T1.2 Tests de UC1 (SCRUM-26)
+ └─ US2 Consulter la liste des offres (SCRUM-12)
+     └─ T2.1 Liste des offres (SCRUM-31)
+EP2 Candidatures étudiants (SCRUM-6)
+ ├─ US3 Postuler à une offre (SCRUM-13)
+ │   ├─ T3.1 Création de candidature (SCRUM-27)
+ │   └─ T3.2 Validation format/taille fichiers (SCRUM-28)
+ └─ US8 Consulter l'état de ma candidature (SCRUM-18)
+     └─ T8.1 Consultation de mes candidatures (SCRUM-32)
+EP3 Traitement des candidatures et notifications (SCRUM-7)
+ ├─ US4 Consulter une candidature (SCRUM-14)
+ ├─ US5 Accepter une candidature (SCRUM-15)
+ ├─ US6 Refuser une candidature (SCRUM-16)
+ └─ US7 Notification e-mail avec réessais (SCRUM-17)
+EP4 Suivi du stage (SCRUM-8)
+ └─ US9 Déposer journal et rapport (SCRUM-19)
+     └─ T9.1 Dépôt du journal et du rapport (SCRUM-29)
+EP5 Évaluation et attestation (SCRUM-9)
+ ├─ US10 Valider le rapport et évaluer (SCRUM-20)
+ │   └─ T10.1 Validation et évaluation (SCRUM-33)
+ └─ US11 Délivrer l'attestation (SCRUM-21)
+     └─ T11.1 Attestation PDF (SCRUM-34)
+EP6 Socle technique et qualité (SCRUM-10)
+ ├─ US12 Authentification et droits par rôle (SCRUM-22)
+ │   └─ T12.1 Authentification par jeton + rôles (SCRUM-30)
+ ├─ US13 Persistance en base de données (SCRUM-23)
+ └─ US14 Interface adaptée au mobile (SCRUM-24)
+```
+
+### 3.4 Sprint Backlog 1 — 25 SP
+
+| Clé | User Story | SP | Assigné | État de départ |
+|---|---|---|---|---|
+| SCRUM-14 | US4 Consulter une candidature | 2 | Lina | Terminé (code PU) |
+| SCRUM-15 | US5 Accepter une candidature | 3 | Lina | Terminé (code PU) |
+| SCRUM-16 | US6 Refuser une candidature | 2 | Lina | Terminé (code PU) |
+| SCRUM-17 | US7 Notification e-mail avec réessais | 5 | Yosr | Terminé (code PU) |
+| SCRUM-11 | US1 Publier une offre | 5 | Lina | À réaliser |
+| SCRUM-12 | US2 Consulter la liste des offres | 3 | Yosr | À réaliser |
+| SCRUM-13 | US3 Postuler à une offre | 5 | Yosr | À réaliser |
+
+Le UC3 (12 SP) était déjà implémenté et couvert par 7 tests dans le projet Processus Unifié (branche `uc3-traiter-candidature`) : il est repris comme travail terminé. Le **reste à faire du Sprint 1 est donc de 13 SP**.
+
+### 3.5 Sprint Backlog 2 — 24 SP
+
+| Clé | User Story | SP | Assigné |
+|---|---|---|---|
+| SCRUM-22 | US12 Authentification et droits par rôle | 8 | Lina |
+| SCRUM-18 | US8 Consulter l'état de ma candidature | 3 | Yosr |
+| SCRUM-19 | US9 Déposer journal et rapport | 5 | Yosr |
+| SCRUM-20 | US10 Valider le rapport et évaluer | 5 | Lina |
+| SCRUM-21 | US11 Délivrer l'attestation | 3 | Lina |
+
+### 3.6 Estimation en Story Points
+
+Échelle de Fibonacci (1, 2, 3, 5, 8). Référence de calibrage : **US6 « Refuser une candidature » = 2 SP** (une route, une transition d'état, un test). Exemples :
+
+| SP | Exemple | Justification |
+|---|---|---|
+| 2 | US4, US6 | Une route + une transition, logique déjà connue |
+| 3 | US2, US5, US8 | CRUD simple ou règle métier avec cas d'erreur |
+| 5 | US1, US3, US7, US9, US10 | Plusieurs règles, fichiers ou service externe |
+| 8 | US12 | Transversal : touche toutes les routes |
+
+### 3.7 User Stories et critères d'acceptation
+
+Format : *En tant que [utilisateur], je souhaite [fonctionnalité] afin de [bénéfice].* Les critères complets sont dans la description de chaque ticket JIRA.
+
+**US1 — Publier une offre (SCRUM-11, 5 SP)**
+En tant que **membre RH**, je souhaite **publier une offre de stage** afin de **la rendre visible aux étudiants sans e-mails ni tableurs**.
+- Formulaire valide → offre enregistrée, code 201.
+- Titre ou description vide → 422, rien n'est enregistré.
+- L'offre publiée apparaît dans la liste.
+
+**US3 — Postuler à une offre (SCRUM-13, 5 SP)**
+En tant qu'**étudiant**, je souhaite **postuler avec mon CV et ma lettre** afin de **être considéré pour le stage**.
+- Candidature créée avec le statut DEPOSEE.
+- Fichiers PDF de 5 Mo maximum, sinon 422.
+- Double candidature à la même offre → 409 ; offre inexistante → 404.
+
+**US5 — Accepter une candidature (SCRUM-15, 3 SP)**
+En tant que **membre RH**, je souhaite **accepter une candidature** afin de **confirmer le stage au candidat**.
+- Candidature EN_COURS → ACCEPTEE, code 200.
+- Statut ≠ EN_COURS ou déjà décidée → 409, rien n'est modifié.
+- Candidature introuvable → 404.
+
+**US7 — Notification avec réessais (SCRUM-17, 5 SP)**
+En tant qu'**étudiant**, je souhaite **être notifié par e-mail de la décision** afin de **connaître le résultat sans relancer la RH**.
+- Un e-mail est demandé après chaque décision.
+- Échec d'envoi → 3 réessais.
+- Échec persistant → la décision reste valide, l'échec est mémorisé.
+
+**US8 — Consulter l'état de ma candidature (SCRUM-18, 3 SP)**
+En tant qu'**étudiant**, je souhaite **consulter l'état de ma candidature** afin de **savoir si elle est déposée, en cours, acceptée ou refusée**.
+- Seules mes candidatures sont visibles.
+- Réponse en moins de 2 secondes.
+
+**US10 — Valider le rapport et évaluer (SCRUM-20, 5 SP)**
+En tant qu'**encadrant**, je souhaite **valider le rapport et évaluer le stagiaire** afin de **formaliser la fin du stage**.
+- Je vois les rapports de mes stagiaires.
+- Je valide ou rejette avec un commentaire.
+- L'évaluation est figée après validation.
+
+**US12 — Authentification et droits par rôle (SCRUM-22, 8 SP)**
+En tant qu'**utilisateur**, je souhaite **m'authentifier et accéder seulement aux fonctions de mon rôle** afin de **protéger les données des candidatures**.
+- Sans jeton valide → 401.
+- Seule la RH publie une offre et accepte/refuse (403 sinon).
+
+### 3.8 Traçabilité scénario UC3 → tests (exemple concret)
+
+| Scénario | Test existant |
+|---|---|
+| Nominal | `test_accepter_de_bout_en_bout` |
+| A1 Refus | `test_refuser_change_le_statut` |
+| A2 Introuvable | `test_api_candidature_introuvable` |
+| A3 Transition interdite | `test_api_transition_invalide`, `test_impossible_de_decider_deux_fois` |
+| A4 Échec e-mail | `test_notification_reessaie_puis_reussit`, `test_echec_notification_ne_bloque_pas_la_decision` |
+
+### 3.9 Prototypes et maquettes
+
+**Maquette 1 — Publier une offre (RH, US1)**
+```
++----------------------------------------------+
+|  Gestion de stages        [RH] Lina  Quitter |
++----------------------------------------------+
+|  Publier une offre                            |
+|  Titre*        [______________________]       |
+|  Description*  [______________________]       |
+|                [______________________]       |
+|  Durée (mois)  [ 2 v ]                        |
+|  Compétences   [______________________]       |
+|                        [Annuler] [Publier]    |
++----------------------------------------------+
+```
+
+**Maquette 2 — Traiter une candidature (RH, US4/US5/US6)**
+```
++----------------------------------------------+
+|  Candidature #12 — Offre : Stage Python       |
+|  Candidat : A. Ben Salah     Statut: EN_COURS |
+|  [Voir CV]  [Voir lettre]                     |
+|                                               |
+|        [ Refuser ]        [ Accepter ]        |
+|                                               |
+|  Un e-mail sera envoyé au candidat.           |
++----------------------------------------------+
+```
+
+**Maquette 3 — Suivi de ma candidature (Étudiant, US8)**
+```
++----------------------------------------------+
+|  Mes candidatures                             |
+|  Stage Python      ● ACCEPTEE                 |
+|  Stage Data        ● EN_COURS                 |
+|  Stage Web         ● REFUSEE                  |
++----------------------------------------------+
+```
+
+### 3.10 Definition of Done
+
+Une User Story est **terminée** lorsque :
+1. Tous les critères d'acceptation sont vérifiés.
+2. Le code respecte l'architecture en couches (route → service → dépôt).
+3. Des tests automatisés (unitaires et intégration) écrits à partir des critères d'acceptation passent en local et dans la CI GitHub Actions.
+4. Le code est relu via une pull request (`Closes #N`) puis fusionné dans `main`.
+5. Les codes d'erreur (404, 409, 422, 401, 403) sont documentés dans l'API (page `/docs`).
+6. La documentation du dossier `docs/` est à jour.
+7. Le ticket JIRA est en « Terminé » et validé par le Product Owner.
+8. Aucun bug bloquant n'est ouvert sur la story.
+
+### 3.11 Événements SCRUM
+
+| Événement | Date | Durée | Contenu |
+|---|---|---|---|
+| **Sprint Planning 1** | Mer. 2 déc., 09:00 | 1 h | Définition du Sprint Goal 1, choix des stories, estimation en SP, répartition. |
+| **Daily Scrum** | Chaque jour, 09:15 | 15 min | Qu'ai-je fait ? Que vais-je faire ? Quels blocages ? Mise à jour du tableau. |
+| **Sprint Review 1** | Ven. 4 déc., 16:00 | 30 min | Démonstration de UC1, UC2, UC3 au Product Owner. |
+| **Sprint Retrospective 1** | Ven. 4 déc., 16:45 | 30 min | Ce qui a bien marché, ce qu'on améliore. |
+| **Sprint Planning 2** | Sam. 5 déc., 09:00 | 1 h | Sprint Goal 2, ajustement avec la vélocité du Sprint 1. |
+| **Sprint Review 2** | Mar. 8 déc., 16:00 | 45 min | Démonstration de UC4, UC5, UC6 et de la sécurité. |
+| **Sprint Retrospective 2** | Mar. 8 déc., 17:00 | 30 min | Bilan final, actions d'amélioration. |
+
+Le tableau ci-dessus est le **planning** ; les comptes rendus réels (décisions, actions de rétrospective) seront ajoutés à la section 4.5 après chaque événement.
+
+---
+
+## 4. Suivi et évaluation de l'avancement
+
+### 4.1 Suivi des User Stories et tâches
+
+Le tableau Scrum JIRA suit les colonnes de workflow du projet : **Idée → À faire → En cours → En cours de revue → Terminé**. Chaque Developer met à jour ses tickets quotidiennement au Daily Scrum. Une story passe en « En cours de revue » à l'ouverture de la pull request et en « Terminé » une fois la DoD vérifiée.
+
+### 4.2 Burndown Chart (prévision)
+
+**Sprint 1** — 25 SP au total, 12 SP déjà terminés au démarrage (UC3), reste à faire 13 SP :
+
+| Jour | Mer. 2 | Jeu. 3 | Ven. 4 |
+|---|---|---|---|
+| Reste à faire (idéal, fin de journée) | 8,7 | 4,3 | 0 |
+
+**Sprint 2** — 24 SP :
+
+| Jour | Sam. 5 | Dim. 6 | Lun. 7 | Mar. 8 |
+|---|---|---|---|---|
+| Reste à faire (idéal, fin de journée) | 18 | 12 | 6 | 0 |
+
+Le Burndown Chart réel se lit dans JIRA : *Rapports → Burndown Chart*. La courbe réelle sera comparée à la droite idéale à chaque Daily.
+
+### 4.3 Sprint Report et Velocity
+
+- **Sprint Report** (JIRA : *Rapports → Rapport de Sprint*) : stories terminées, non terminées, ajoutées en cours de Sprint.
+- **Velocity Chart** (JIRA : *Rapports → Vélocité*) : engagé vs terminé, Sprint par Sprint.
+- Vélocité cible : 25 SP (Sprint 1), 24 SP (Sprint 2).
+
+### 4.4 Prévu vs réalisé
+
+| Sprint | Engagé (SP) | Réalisé (SP) | Écart | Cause / action |
+|---|---|---|---|---|
+| Sprint 1 | 25 | *à renseigner le 4 déc.* | | |
+| Sprint 2 | 24 | *à renseigner le 8 déc.* | | |
+
+### 4.5 Comptes rendus des événements
+
+**Sprint 1, jour 1 (mercredi 2 décembre)**
+- UC3 (US4 à US7) repris du projet PU : 12 SP terminés.
+- UC1, liste des offres et UC2 (US1, US2, US3, 13 SP) codés avec 12 nouveaux tests ; 19 tests passent au total (7 UC3 + 12 nouveaux). Commit `feat(uc1,uc2)` sur la branche `uc1-uc2-offres-candidatures`.
+- Sous-tâches SCRUM-25, 26, 27, 28 et 31 terminées. Stories SCRUM-11, 12 et 13 en « En cours de revue » : il reste la pull request, la CI et la validation du Product Owner pour les passer en « Terminé ».
+- Limite connue : le contrôle du rôle RH sur la publication d'offre dépend de US12 (Sprint 2). Les fichiers sont validés (PDF, 5 Mo) mais pas encore stockés durablement (US13).
+
+*Les comptes rendus des Reviews et Rétrospectives restent à compléter (décisions, feedback du Product Owner, actions d'amélioration).*
+
+### 4.6 Roadmap
+
+| Période | Livrable | Epic |
+|---|---|---|
+| 2 → 4 déc. | Recrutement : offres, candidature, décision RH, notification | EP1, EP2, EP3 |
+| 5 → 8 déc. | Suivi du stage, évaluation, attestation, sécurité | EP2, EP4, EP5, EP6 |
+| Après le 8 déc. | Persistance base de données, mobile, test de charge | EP6 |
+
+---
+
+## 5. Prise en main de JIRA
+
+Configuration réalisée dans le projet **SCRUM** (« Gestion des stages ») :
+
+| Élément demandé | Réalisation |
+|---|---|
+| Projet Scrum | Projet SCRUM, tableau « SCRUM board » |
+| Epics | 6 Epics : SCRUM-5 à SCRUM-10 |
+| Stories | 14 User Stories (type « Feature »), SCRUM-11 à SCRUM-24 |
+| Tasks | Sous-tâches SCRUM-25 à SCRUM-34 et tâche SCRUM-35 (mise à jour du document) |
+| Story Points | Champ « Story point estimate » renseigné sur chaque story |
+| Priorités | Highest (UC3), High, Medium, Low |
+| Assignation | Lina Mahfoudhi, Yosr Bouslahi (provisoire, à réassigner à Nour Mahmoud) |
+| Sprint Backlogs | Sprint 1 (7 stories), Sprint 2 (5 stories), Backlog (2 stories) |
+| Objectifs et dates | Renseignés pour les deux Sprints |
+| Lancement | Sprint 1 démarré le 2 décembre 2026 |
+| Tableau Scrum | Statuts Idée / À faire / En cours / En cours de revue / Terminé |
+| Rapports | Burndown, Velocity, Sprint Report (section 4) |
+
+**Limites constatées dans la configuration JIRA actuelle :** le projet ne propose que les types Epic, Feature, Task et Subtask. Les User Stories sont donc créées avec le type « Feature » et le label `user-story`. Aucun ticket « Bug » n'existe encore : il sera créé dès qu'un défaut apparaît pendant les Sprints.
+
+---
+
+## 6. Correspondance avec les livrables attendus
+
+| Livrable | Section |
+|---|---|
+| Organisation de l'équipe SCRUM | 1 |
+| Product Goal et Product Backlog | 2.1, 2.4 |
+| Architecture et conception générale | 2.5, 2.6 |
+| Planification des Sprints et Sprint Backlogs | 3.1 à 3.5 |
+| User Stories et critères d'acceptation | 3.7 |
+| Prototypes et maquettes | 3.9 |
+| Événements SCRUM | 3.11 |
+| Definition of Done | 3.10 |
+| Suivi et évaluation | 4 |
+| Projet JIRA | 5 |
